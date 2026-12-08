@@ -30,7 +30,7 @@ function seg(id,opts,fn){const box=$(id);box.innerHTML='';opts.forEach((o,i)=>{c
 function slider(box,name,min,max,val,step,fn){const l=document.createElement('label');l.innerHTML=`<span>${name}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}"><output>${val}</output>`;box.appendChild(l);const i=l.querySelector('input');i.oninput=()=>{l.querySelector('output').textContent=i.value;fn(+i.value)}}
 const tiles=(id,a)=>$(id).innerHTML=a.map(([k,v])=>`<div class="tile"><span>${k}</span><b>${v}</b></div>`).join('');
 const load=n=>fetch(`data/${n}.json`).then(r=>{if(!r.ok)throw Error(n);return r.json()});
-const fail=id=>()=>$(id).insertAdjacentHTML('afterbegin','<p>This dashboard could not load. Refresh the page.</p>');
+const fail=id=>()=>$(id).insertAdjacentHTML('afterbegin','<p>My dashboard could not load. Please refresh the page.</p>');
 
 // fuel efficiency
 function predict(M,car){const x=M.features.map(f=>{const[p,n]=f.split('__');if(p=='remainder')return Math.fround(car[n]);const i=n.lastIndexOf('_');return car[n.slice(0,i)]==+n.slice(i+1)?1:0});
@@ -74,7 +74,7 @@ load('retail').then(R=>{const k=R.kpi;tiles('r-kpi',[['Revenue','£'+(k.revenue/
  seg('r-sseg',['Revenue (£)','Customers'],i=>bars('r-segs',R.segments.map(s=>[s[0],s[i?1:2]])));
  seg('r-cseg',['All countries','Without the UK'],i=>bars('r-country',R.countries.slice(i,i+9).map(c=>[c[0]=='EIRE'?'Ireland':c[0],c[1]])));
  bars('r-prod',R.products);
- let n=20;const par=()=>{const f=lines('r-pareto',[R.pareto],['Revenue share %'],R.pareto.map((_,i)=>i+'%'),[0,100]);el(f.s,'circle',{cx:f.x(n),cy:f.y(R.pareto[n]),r:6,fill:C[1],stroke:'var(--card)','stroke-width':2});f.box.insertAdjacentHTML('afterbegin',`<p>The top <b>${n}%</b> of items earn <b>${R.pareto[n]}%</b> of revenue.</p>`)};
+ let n=20;const par=()=>{const f=lines('r-pareto',[R.pareto],['Revenue share %'],R.pareto.map((_,i)=>i+'%'),[0,100]);el(f.s,'circle',{cx:f.x(n),cy:f.y(R.pareto[n]),r:6,fill:C[1],stroke:'var(--card)','stroke-width':2});f.box.insertAdjacentHTML('afterbegin',`<p>I found that the top <b>${n}%</b> of items earn <b>${R.pareto[n]}%</b> of revenue.</p>`)};
  slider($('r-form'),'Top items (%)',1,100,n,1,v=>{n=v;par()});par()}).catch(fail('retail'));
 
 'HeartDiseasePrediction BulldozerPricePrediction BreastCancerWisconsin HousePricingPrediction SpaceshipTitanic titanic MushroomClassification wine-quality Airquality-prediction weatherprediction mailSpamprediction energyEfficiency energyConsumptionprediction streDemandforecasting netflixClosingStock NeuralNet-from-scratch From-Perceptron-to-DeepNet'.split(' ').forEach(r=>$('archive').insertAdjacentHTML('beforeend',`<a href="https://github.com/Etemma/${r}">${r}</a>`));
