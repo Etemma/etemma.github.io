@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>George Duke | Engineering and data projects</title>
+<meta name="description" content="Interactive dashboards for George Duke's machine learning and data analysis projects.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a class="brand" href="#top">George Duke</a>
+<div><a href="#mpg">Fuel</a><a href="#housing">Housing</a><a href="#bike">Bikes</a><a href="#bank">Bank</a><a href="#retail">Retail</a><a href="#about">About</a></div></nav>
+<main id="top">
+<header>
+<p class="eyebrow">Electronic and Computer Engineer · Nigeria</p>
+<h1>Data projects you can play with, not just read about.</h1>
+<p class="lead">Five analyses in Python, rebuilt as live dashboards. Move a slider, change a threshold, and see what each model does, including where it fails.</p>
+<p><a class="btn" href="#mpg">Explore the projects</a> <a class="btn ghost" href="https://github.com/Etemma">GitHub</a></p>
+</header>
+
+<section id="mpg">
+<h2>Predicting fuel efficiency</h2>
+<p>Can a car's specifications predict its miles per gallon? 398 vehicles, UCI Auto MPG. A random forest explains 86.7% of the variation on unseen cars.</p>
+<div class="grid">
+<div class="card"><h3>Try the model</h3><p class="hint">The 100-tree forest runs in your browser.</p><div id="mpg-form"></div><div class="big" id="mpg-out"></div></div>
+<div class="card"><h3>Weight against MPG</h3><p class="hint">Grey: real cars. Orange: your car.</p><div id="mpg-scatter"></div></div>
+<div class="card"><h3>Test error by model (MPG, lower is better)</h3><div id="mpg-bars"></div></div>
+<div class="card"><h3>Actual against predicted, 80 test cars</h3><p class="hint">Points on the line are perfect predictions.</p><div id="mpg-ap"></div></div>
+</div>
+<a class="code" href="https://github.com/Etemma/AutofuelEfficiency">View the code</a>
+</section>
+
+<section id="housing">
+<h2>California house prices</h2>
+<p>Predicting median house value for 20,640 districts. The untuned forest memorised the training data and then did badly on new data; limiting tree depth and leaf size fixed most of that.</p>
+<div class="grid">
+<div class="card"><h3>Test R² by model (higher is better)</h3><div id="h-r2"></div></div>
+<div class="card"><h3>The overfitting gap</h3><p class="hint">R² on training data against unseen data.</p><div class="seg" id="h-seg"></div><div id="h-gap"></div></div>
+<div class="card wide"><h3>What the tuned model relies on</h3><p class="hint">Feature importance shows reliance, not cause.</p><div id="h-imp"></div></div>
+</div>
+<a class="code" href="https://github.com/Etemma/CarlHous2">View the code</a>
+</section>
+
+<section id="bike">
+<h2>Bike-share demand</h2>
+<p>Capital Bikeshare, 2011 to 2012. Commuter patterns are clear. Forecasting is not: a decent single test score hid poor performance in time-series cross-validation.</p>
+<div class="grid">
+<div class="card wide"><h3>Average rentals by hour</h3><div class="seg" id="b-seg"></div><div id="b-hours"></div></div>
+<div class="card wide"><h3>Forecast against reality, final 147 days</h3><div class="seg" id="b-mseg"></div><div id="b-fc"></div></div>
+<div class="card wide"><h3>Cross-validation R², tuned random forest</h3><p class="hint">Below zero is worse than guessing the average. Mean: −0.84.</p><div id="b-cv"></div></div>
+</div>
+<a class="code" href="https://github.com/Etemma/CapBikeShare">View the code</a>
+</section>
+
+<section id="bank">
+<h2>Who will subscribe to a term deposit?</h2>
+<p>45,211 marketing contacts, of which 11.7% subscribed. Call duration is excluded because it is only known after the call. Choose how confident the model must be before the bank phones someone.</p>
+<div class="grid">
+<div class="card wide"><h3>Decision threshold simulator</h3><div class="seg" id="k-seg"></div><div id="k-form"></div><div class="tiles" id="k-tiles"></div><div class="matrix" id="k-matrix"></div>
+<p class="hint">Test set of 9,043 customers. Costs and values are illustrative assumptions, not bank data. Thresholds were compared on the test set, so treat the best one as optimistic. Forest figures are a re-run and differ slightly from the notebook.</p></div>
+<div class="card wide"><h3>Net value at each threshold</h3><div id="k-profit"></div></div>
+<div class="card wide"><h3>Subscription rate by group (%)</h3><div class="seg" id="k-rseg"></div><div id="k-rates"></div></div>
+</div>
+<a class="code" href="https://github.com/Etemma/BankMarketAnalysis">View the code</a>
+</section>
+
+<section id="retail">
+<h2>Online retail sales dashboard</h2>
+<p>A year of transactions from a UK online retailer, December 2010 to 9 December 2011.</p>
+<div class="tiles" id="r-kpi"></div>
+<div class="grid">
+<div class="card wide"><h3>Monthly performance</h3><p class="hint">December 2011 covers nine days only.</p><div class="seg" id="r-seg"></div><div id="r-month"></div></div>
+<div class="card"><h3>Customer segments (RFM)</h3><div class="seg" id="r-sseg"></div><div id="r-segs"></div></div>
+<div class="card"><h3>Revenue by country</h3><div class="seg" id="r-cseg"></div><div id="r-country"></div></div>
+<div class="card"><h3>How concentrated is revenue?</h3><div id="r-form"></div><div id="r-pareto"></div></div>
+<div class="card"><h3>Top 10 items by revenue</h3><p class="hint">Includes non-product lines such as postage.</p><div id="r-prod"></div></div>
+</div>
+<p class="hint">Exact duplicate rows are retained. Removing them lowers total revenue by about £24,600 (0.2%).</p>
+<a class="code" href="https://github.com/Etemma/onlinemarketing">View the code</a>
+</section>
+
+<section id="more"><h2>More work</h2><p>Earlier learning projects on GitHub.</p><div class="chips" id="archive"></div></section>
+
+<section id="about"><h2>About</h2>
+<p>I studied Electronic and Computer Engineering (B.Eng.) at the University of Nigeria, Nsukka. I am a Graduate Member of the Nigerian Society of Engineers and an IEEE member.</p>
+<ul>
+<li><b>Graduate engineering trainee, Agbeyewa Farms</b> (Jan to Oct 2026): maintenance records, spare-parts requests and engineering store support.</li>
+<li><b>Student intern, Niger Mills (FMN Group)</b> (Jan to Apr 2024).</li>
+<li><b>IT support, CRUTECH</b> (2024 and 2025).</li>
+</ul>
+<p><a class="btn" href="https://github.com/Etemma">Find me on GitHub</a></p></section>
+</main>
+<div id="tip" hidden></div>
+<script src="app.js"></script>
+</body></html>
